@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<script type="text/javascript">
+window.onload = function () {
+
+var chart = new CanvasJS.Chart("chartContainer", {
+	theme: "light1", 
+	animationEnabled: true,
+	title:{text: "Gráfica Mixta con Doble Eje Y"},
+	// Configuración del eje Y principal 
+	axisY: {
+		title: "Ventas 2022",
+		titleFontColor: "#4F81BC",
+		labelFontColor: "#4F81BC",
+		tickColor: "#4F81BC"},
+	// Configuración del eje Y secundario 
+	axisY2: {
+		title: "Ventas 2023 (Escala mayor)",
+		titleFontColor: "#C0504E",
+		labelFontColor: "#C0504E",
+		tickColor: "#C0504E"},
+	
+	data: [{
+		// Primera gráfica (Columnas)
+		type: "column",
+		name: "Ventas 2022",
+		showInLegend: true,
+		dataPoints: [
+			{ label: "apple",  y: 10  },
+			{ label: "orange", y: 15  },
+			{ label: "banana", y: 25  },
+			{ label: "mango",  y: 30  },
+			{ label: "grape",  y: 28  }]
+	},
+	{
+		// Segunda gráfica (Línea curva)
+		type: "spline",
+		name: "Ventas 2023",
+		axisYType: "secondary",
+		showInLegend: true,
+		dataPoints: [
+			{ label: "apple",  y: 180 },
+			{ label: "orange", y: 220 },
+			{ label: "banana", y: 120 },
+			{ label: "mango",  y: 450 },
+			{ label: "grape",  y: 380 }]
+	}]
+});
+chart.render();
+}
+</script>
+</head>
+<body>
+<div id="chartContainer" style="height: 370px; width: 100%;"></div>
+<script src="https://cdn.canvasjs.com/canvasjs.min.js"> </script>
+</body>
+</html>

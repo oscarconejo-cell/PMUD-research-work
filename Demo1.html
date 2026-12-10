@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor de Tensión Dinámico</title>
+</head>
+<body>
+    <div id="graficaSensor" style="height: 300px; width: 100%;"></div>
+    <button onclick="pararGrafica()">Parar gráfica</button>
+    <button onclick="reanudarGrafica()">Reanudar gráfica</button>
+    <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+
+    <script>
+        let datosVoltaje = [{ x: 0, y: 0 }]; 
+        let tiempoX = 0; 
+        let intervalo = null; 
+        const chart = new CanvasJS.Chart("graficaSensor", {
+            title: {text: "Monitor de Tensión Dinámico"},
+			axisY: {title: "Voltaje (V)", suffix: "V"},
+			axisX: {title: "Tiempo (ms)"},
+			data: [{type: "line", color: "#ff0000", dataPoints: datosVoltaje}]
+        });
+        chart.render(); 
+        
+// La señal se crea aquí solo como ejemplo.
+
+        function generarDatos() { 
+            tiempoX += 100;
+            let lecturaY = Math.sin(tiempoX / 500) * 5 
+                           + (Math.random() - 0.5);
+            datosVoltaje.push({x: tiempoX, y: lecturaY}); 
+            chart.render();} 
+        
+
+        function reanudarGrafica() {   
+            if (intervalo === null) { 
+                intervalo = setInterval(generarDatos, 100);}}
+        function pararGrafica() { 
+            clearInterval(intervalo);
+            intervalo = null;}
+       
+        reanudarGrafica(); 
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Editor de rectángulos</title>
+</head>
+
+<body>
+  <div id="pizarraInteractiva" style="height: 100vh; width: 100vw"></div>
+  <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+  <script>
+    // escenario y capas
+    const stage = new Konva.Stage({
+      container: 'pizarraInteractiva',
+      width: window.innerWidth, height: window.innerHeight
+    });
+    const layer1 = new Konva.Layer();
+    stage.add(layer1);
+    //figura 1
+    const componenteRect1 = new Konva.Rect({
+      x: 100,
+      y: 100,
+      width: 150,
+      height: 100,
+      fill: 'blue',
+      stroke: 'black',
+      strokeWidth: 2,
+      draggable: true,
+      name: 'figura'
+    });
+    const estrella = new Konva.Star({
+      x: 350,
+      y: 300,
+      numPoints: 5,
+      innerRadius: 30,
+      outerRadius: 70,
+      fill: '#f1c40f',
+      stroke: 'black',
+      strokeWidth: 2,
+      draggable: true,
+      name: 'figura'
+    });
+    layer1.add(componenteRect1, estrella);
+    //interactividad 1
+    const transformer = new Konva.Transformer({
+      nodes: [],
+      enabledAnchors: [
+        'top-left',
+        'top-right',
+        'bottom-left',
+        'bottom-right',
+        'middle-left',
+        'middle-right',
+        'top-center',
+        'bottom-center'],
+      rotateEnabled: true,
+    });
+    layer1.add(transformer);
+
+    stage.on('click tap', function (e) {
+      // 1. Si haces clic en el fondo vacío del escenario, deselecciona todo
+      if (e.target === stage) {
+        transformer.nodes([]);
+        return;
+      }
+      // 2. Si haces clic en una de nuestras figuras, le asignamos el transformador
+      if (e.target.hasName('figura')) {
+        transformer.nodes([e.target]);
+      }
+    });
+    // Evento de transformación  para el nodo activo
+    transformer.on('transform', function () {
+      // Obtenemos el nodo actual que se está editando
+      const nodoActivo = transformer.nodes()[0];
+      if (nodoActivo) {
+        console.log("Ancho actual: " +
+          (nodoActivo.width() * nodoActivo.scaleX()));
+        console.log("Alto actual: " +
+          (nodoActivo.height() * nodoActivo.scaleY()));
+      }
+    });
+
+    const layer2 = new Konva.Layer();
+    stage.add(layer2);
+
+    const resistencia = new Konva.Line({
+      points: [
+        50, 340,
+        80, 340,
+        90, 325,
+        105, 355,
+        120, 325,
+        135, 355,
+        150, 325,
+        160, 340,
+        190, 340],
+      stroke: '#000000',
+      strokeWidth: 4,
+      lineJoin: 'round',
+      draggable: true,
+    });
+    layer2.add(resistencia);
+    const transformer2 = new Konva.Transformer({
+      nodes: [resistencia],
+      enabledAnchors: [
+        'top-left',
+        'top-right',
+        'bottom-left',
+        'bottom-right',
+        'middle-left',
+        'middle-right',
+        'top-center',
+        'bottom-center'],
+      rotateEnabled: true,
+      keepRatio: false
+    })
+    layer2.add(transformer2);
+
+    transformer2.on('transform', function () {
+      console.log("Ancho: " +
+        resistencia.width() * resistencia.scaleX());
+      console.log("Alto: " +
+        resistencia.height() * resistencia.scaleY());
+    });
+
+    layer1.draw();
+    layer2.draw();
+  </script>
+</body>
+</html>
